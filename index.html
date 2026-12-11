@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PESHO PANEL • VIP Free Fire Sensitivity, DPI & Fire Button Hub</title>
+  <style>
+    :root {
+      --bg-deep: #04060b;
+      --bg-card: rgba(12, 17, 29, 0.90);
+      --bg-panel: rgba(19, 26, 43, 0.88);
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(245, 158, 11, 0.30);
+      --glow: 0 0 28px rgba(245, 158, 11, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      touch-action: pan-x pan-y;
+      overscroll-behavior: none;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #15213e 0%, var(--bg-deep) 68%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.55;
+      padding: 18px 14px 40px;
+    }
+
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .vip-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 740px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75), var(--glow);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 22px 20px;
+    }
+
+    /* Brand Header */
+    .brand-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .brand-logo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.12));
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 999px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.22);
+    }
+
+    .models-counter {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--cyan);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.5rem, 3.2vw, 2.05rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #ffffff, var(--gold-light), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Search Input */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(7, 10, 18, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 13px 42px 13px 40px;
+      color: #fff;
+      font-size: 0.94rem;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.24);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold);
+      font-size: 0.95rem;
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #cbd5e1;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: none;
+      font-size: 0.8rem;
+    }
+
+    /* Section Header Bar */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: #fff;
+    }
+
+    .section-head-right {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .back-pill {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-pill:hover {
+      background: var(--gold);
+      color: #05070d;
+    }
+
+    /* 2-Column Brand Grid */
+    .brand-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 480px) {
+      .brand-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .brand-tile {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .brand-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.11);
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.15);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+    }
+
+    .brand-count {
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .brand-arrow {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Individual Models Grid */
+    .models-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+      max-height: 440px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .models-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .models-list::-webkit-scrollbar-thumb {
+      background: rgba(245, 158, 11, 0.45);
+      border-radius: 999px;
+    }
+
+    @media (max-width: 520px) {
+      .models-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .model-tile {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .model-tile:hover {
+      border-color: var(--gold);
+      background: rgba(245, 158, 11, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .model-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .model-sub {
+      font-size: 0.74rem;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+
+    /* Sensitivity Detail Panel */
+    .detail-panel {
+      background: rgba(8, 12, 22, 0.92);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .detail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .detail-top h3 {
+      font-size: 1.24rem;
+      color: #fff;
+    }
+
+    .detail-tag {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--gold-light);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .pro-boxes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .pro-box {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(245, 158, 11, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 12px;
+      padding: 11px;
+      text-align: center;
+    }
+
+    .pro-box span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .pro-box strong {
+      font-size: 1.1rem;
+      color: var(--cyan);
+    }
+
+    .sens-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .sens-row {
+      background: var(--bg-panel);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 10px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+    }
+
+    .sens-row strong {
+      color: var(--gold);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .tip-box {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 3px solid var(--gold);
+      padding: 10px 13px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .copy-action {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), #d97706);
+      color: #05070d;
+      border: none;
+      border-radius: 11px;
+      padding: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .copy-action:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Dedicated Bottom Paid Panel & WhatsApp Section */
+    .vip-paid-section {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(10, 15, 26, 0.96), rgba(34, 197, 94, 0.14));
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .vip-paid-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .vip-wa-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      background: linear-gradient(135deg, #22c55e, #15803d);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 13px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.38);
+      letter-spacing: 0.4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .vip-wa-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(34, 197, 94, 0.5);
+    }
+
+    .wa-number-note {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particlesCanvas"></canvas>
+
+  <main class="vip-shell">
+    <!-- Top Brand Header -->
+    <div class="brand-banner">
+      <span class="brand-logo-pill">👑 PESHO PANEL • VIP EDITION</span>
+      <span class="models-counter" id="totalModelsBadge">INDIVIDUAL MODELS</span>
+    </div>
+
+    <h1 class="hero-title">PESHO PANEL Sensitivity Hub</h1>
+    <p class="hero-sub">Select your mobile brand, pick your exact individual phone model, and get Pro Sensitivity, DPI & Fire Button Size.</p>
+
+    <!-- Search Bar -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search exact model (e.g. iPhone 15 Pro Max, Galaxy S24 Ultra, Infinix GT 20 Pro)..." />
+      <button class="clear-search" id="clearSearchBtn" title="Clear">✕</button>
+    </div>
+
+    <!-- Section Header / Navigation -->
+    <div class="section-head">
+      <div class="section-head-left" id="sectionTitle">📱 All Device Sensitivities</div>
+      <div id="sectionAction"><span class="section-head-right">Browse by brand & model</span></div>
+    </div>
+
+    <!-- Dynamic Content Area -->
+    <div id="appContent"></div>
+
+    <!-- Dedicated WhatsApp Paid Panel Section -->
+    <section class="vip-paid-section">
+      <div class="vip-paid-label">💎 PESHO PANEL • Buy Paid VIP  Headshot Panel</div>
+      <a id="waDirectLink" class="vip-wa-cta" target="_blank" rel="noopener">
+        <span>📲</span>
+        <span>BUY PAID PANEL ON WHATSAPP </span>
+      </a>
+      <div class="wa-number-note">Official WhatsApp• Paid Panel for Android & IPhone & Pc </div>
+    </section>
+  </main>
+
+  <script>
+    // Prevent pinch-zoom & double-tap zoom across mobile browsers
+    document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
+    document.addEventListener("gesturechange", function (e) { e.preventDefault(); });
+    document.addEventListener("gestureend", function (e) { e.preventDefault(); });
+    document.addEventListener("wheel", function (e) {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && (e.key === "+" || e.key === "-" || e.key === "=" || e.key === "0")) {
+        e.preventDefault();
+      }
+    });
+
+    // Official PESHO PANEL WhatsApp Configuration
+    const WHATSAPP_NUMBER = "923439885427";
+    const WHATSAPP_TEXT = "I want Paid panel send me details";
+
+    function initWhatsApp() {
+      const link = document.getElementById("waDirectLink");
+      link.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_TEXT)}`;
+    }
+
+    // Individual Models Database (Every phone model separated individually)
+    const rawCatalog = [
+      {
+        brand: "Samsung",
+        color: "#38bdf8",
+        items: [
+          ["Samsung Galaxy A03", "Galaxy A • Entry", "52%", "440 – 480", [195, 190, 182, 172, 130, 155], "Set graphics to Smooth for zero frame drop during upward drag."],
+          ["Samsung Galaxy A04", "Galaxy A • Entry", "52%", "440 – 480", [195, 190, 182, 172, 130, 155], "Use light straight upward drag for consistent one-taps."],
+          ["Samsung Galaxy A05", "Galaxy A • Entry", "51%", "445 – 485", [193, 188, 180, 170, 128, 153], "Keep background apps closed before starting ranked matches."],
+          ["Samsung Galaxy A05s", "Galaxy A • 90Hz", "50%", "450 – 490", [190, 184, 176, 166, 126, 150], "90Hz refresh rate works best with Smooth + High FPS."],
+          ["Samsung Galaxy A12", "Galaxy A • Budget", "50%", "450 – 490", [189, 183, 175, 165, 125, 150], "50% fire button eliminates missed taps on budget displays."],
+          ["Samsung Galaxy A13", "Galaxy A • Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 150], "Enable Priority Mode inside Samsung Game Booster."],
+          ["Samsung Galaxy A14", "Galaxy A • Budget", "49%", "455 – 495", [187, 181, 174, 164, 124, 149], "Steady upward drag locks cleanly onto the head."],
+          ["Samsung Galaxy A15", "Galaxy A • 90Hz AMOLED", "48%", "460 – 500", [184, 178, 171, 161, 123, 147], "90Hz Super AMOLED gives crisp touch response."],
+          ["Samsung Galaxy A22", "Galaxy A • Mid", "48%", "460 – 500", [180, 174, 167, 157, 121, 145], "Balanced values for both SMG sprays and shotgun flicks."],
+          ["Samsung Galaxy A23", "Galaxy A • Mid", "48%", "460 – 500", [179, 173, 166, 156, 120, 144], "Turn on Game Booster Performance Mode."],
+          ["Samsung Galaxy A24", "Galaxy A • Super AMOLED", "47%", "465 – 505", [178, 172, 165, 155, 120, 144], "AMOLED touch response is sharp; use medium drag speed."],
+          ["Samsung Galaxy A25", "Galaxy A • 120Hz AMOLED", "46%", "470 – 510", [177, 171, 164, 154, 119, 143], "Keep 120Hz Motion Smoothness enabled for smooth drags."],
+          ["Samsung Galaxy A32", "Galaxy A • 90Hz AMOLED", "47%", "465 – 505", [177, 171, 164, 154, 119, 143], "Ideal for Desert Eagle and M1887 close-range one-taps."],
+          ["Samsung Galaxy A33", "Galaxy A • 90Hz", "46%", "470 – 510", [176, 170, 163, 153, 118, 142], "Clean vertical drag works best on this display."],
+          ["Samsung Galaxy A34", "Galaxy A • 120Hz AMOLED", "46%", "475 – 515", [175, 169, 162, 152, 118, 142], "120Hz panel responds quickly; avoid over-flicking."],
+          ["Samsung Galaxy A35", "Galaxy A • 120Hz AMOLED", "45%", "475 – 515", [176, 170, 164, 154, 119, 143], "Great thermal stability for long Clash Squad sessions."],
+          ["Samsung Galaxy A52", "Galaxy A • Pro Mid", "46%", "470 – 510", [176, 170, 164, 154, 120, 144], "Smooth touch sampling for fast J-Drag headshots."],
+          ["Samsung Galaxy A53", "Galaxy A • 120Hz", "45%", "475 – 515", [176, 170, 164, 154, 120, 144], "Enable Game Booster Priority Mode for zero lag."],
+          ["Samsung Galaxy A54", "Galaxy A • 120Hz AMOLED", "45%", "475 – 515", [177, 171, 165, 155, 120, 144], "45% fire button gives high headshot accuracy."],
+          ["Samsung Galaxy A55", "Galaxy A • 120Hz Flagship Mid", "45%", "480 – 520", [178, 172, 166, 156, 121, 145], "Metal frame & 120Hz display deliver rock-solid drag control."],
+          ["Samsung Galaxy A71", "Galaxy A • Large AMOLED", "46%", "470 – 510", [175, 169, 162, 152, 118, 141], "Large display gives plenty of vertical drag space."],
+          ["Samsung Galaxy A72", "Galaxy A • 90Hz Large", "45%", "470 – 510", [175, 169, 162, 152, 118, 141], "Smooth 90Hz screen locks onto head cleanly."],
+          ["Samsung Galaxy A73", "Galaxy A • 120Hz", "45%", "475 – 515", [176, 170, 164, 154, 119, 143], "Snapdragon chip keeps frame rate locked at high FPS."],
+          ["Samsung Galaxy M13", "Galaxy M Series", "50%", "450 – 490", [187, 181, 173, 163, 124, 148], "Use Smooth graphics for fastest touch response."],
+          ["Samsung Galaxy M14", "Galaxy M • 90Hz", "49%", "455 – 495", [185, 179, 171, 161, 123, 147], "Close background apps before launching Free Fire."],
+          ["Samsung Galaxy M34", "Galaxy M • 120Hz AMOLED", "46%", "470 – 510", [177, 171, 165, 155, 120, 144], "120Hz AMOLED panel responds smoothly to light drags."],
+          ["Samsung Galaxy M54", "Galaxy M • 120Hz", "45%", "475 – 515", [178, 172, 166, 156, 120, 144], "Keep Motion Smoothness on High (120Hz)."],
+          ["Samsung Galaxy F14", "Galaxy F Series", "49%", "455 – 495", [185, 179, 171, 161, 123, 147], "50% or 49% fire button prevents accidental miss-taps."],
+          ["Samsung Galaxy F54", "Galaxy F • 120Hz", "45%", "475 – 515", [178, 172, 166, 156, 120, 144], "Balanced scope sensitivity for 2x and 4x headshots."],
+          ["Samsung Galaxy S20", "Galaxy S • 120Hz", "45%", "470 – 510", [176, 170, 164, 155, 120, 144], "Turn on Enhanced Processing in device settings."],
+          ["Samsung Galaxy S21", "Galaxy S • 120Hz", "45%", "475 – 515", [177, 171, 165, 155, 120, 144], "Fast touch sampling rate; use short upward drags."],
+          ["Samsung Galaxy S21 Ultra", "Galaxy S • Flagship", "44%", "480 – 520", [178, 172, 166, 156, 121, 145], "Curved edge display—place fire button slightly inward."],
+          ["Samsung Galaxy S22", "Galaxy S • Compact 120Hz", "45%", "475 – 515", [177, 171, 165, 155, 120, 144], "Compact display makes quick flicks effortless."],
+          ["Samsung Galaxy S22 Ultra", "Galaxy S • Flagship", "44%", "480 – 520", [179, 173, 167, 158, 121, 146], "Enable Game Performance mode in Game Booster."],
+          ["Samsung Galaxy S23", "Galaxy S • Snapdragon", "44%", "480 – 520", [180, 174, 168, 160, 122, 148], "Ultra-fast touch response; 44% button gives crisp one-taps."],
+          ["Samsung Galaxy S23 Ultra", "Galaxy S • Flagship", "44%", "485 – 525", [181, 175, 169, 160, 122, 148], "Top-tier touch latency; keep AWM scope at 122."],
+          ["Samsung Galaxy S24", "Galaxy S • 120Hz", "44%", "485 – 525", [181, 175, 169, 161, 124, 149], "Flat display allows ultra-straight upward drags."],
+          ["Samsung Galaxy S24 Plus", "Galaxy S • QHD+ 120Hz", "44%", "485 – 525", [182, 176, 170, 162, 125, 150], "Smooth 120FPS gameplay with zero recoil drift."],
+          ["Samsung Galaxy S24 Ultra", "Galaxy S • Titanium Flagship", "44%", "485 – 525", [182, 176, 170, 162, 125, 150], "Flat Gorilla Armor glass makes one-tap drags super accurate."]
+        ]
+      },
+      {
+        brand: "Apple iPhone",
+        color: "#f43f5e",
+        items: [
+          ["iPhone 7", "Classic iOS", "49%", "Gliding Cursor: 108", [138, 132, 126, 120, 95, 112], "Use smooth straight drag; avoid over-flicking on compact screens."],
+          ["iPhone 7 Plus", "5.5-inch Retina", "48%", "Gliding Cursor: 110", [140, 134, 128, 122, 96, 114], "Wider screen gives smoother horizontal & vertical drag control."],
+          ["iPhone 8", "Classic iOS", "48%", "Gliding Cursor: 110", [142, 136, 130, 124, 98, 115], "Set Pointer Control speed to 75% in iOS Accessibility settings."],
+          ["iPhone 8 Plus", "A11 Bionic", "47%", "Gliding Cursor: 112", [144, 138, 132, 125, 100, 117], "Great stability for Desert Eagle one-taps."],
+          ["iPhone SE (2nd Gen)", "Compact A13", "48%", "Gliding Cursor: 112", [145, 138, 132, 125, 100, 118], "Fast A13 chip response; keep Red Dot controlled."],
+          ["iPhone SE (3rd Gen)", "Compact A15", "47%", "Gliding Cursor: 114", [148, 142, 136, 128, 102, 120], "High frame stability with A15 processor."],
+          ["iPhone X", "OLED 60Hz", "46%", "Gliding Cursor: 115", [154, 148, 142, 135, 106, 126], "OLED touch sampling works cleanly with J-Drag."],
+          ["iPhone XR", "Liquid Retina", "46%", "Gliding Cursor: 115", [155, 149, 143, 136, 107, 127], "One of the smoothest 60Hz iPhones for Free Fire drags."],
+          ["iPhone XS", "Super Retina OLED", "46%", "Gliding Cursor: 115", [156, 150, 144, 136, 108, 128], "46% fire button locks onto the head without overshoot."],
+          ["iPhone XS Max", "6.5-inch OLED", "45%", "Gliding Cursor: 116", [157, 151, 145, 137, 109, 129], "Large OLED display gives comfortable thumb drag distance."],
+          ["iPhone 11", "A13 Bionic", "45%", "Gliding Cursor: 116", [158, 152, 146, 138, 110, 130], "Balanced sensitivity for SMG spray and shotgun one-taps."],
+          ["iPhone 11 Pro", "OLED 5.8-inch", "45%", "Gliding Cursor: 116", [160, 154, 148, 140, 112, 132], "Crisp touch response on compact OLED screen."],
+          ["iPhone 11 Pro Max", "6.5-inch Pro OLED", "44%", "Gliding Cursor: 117", [161, 155, 149, 141, 113, 133], "Strong battery & thermal stability for ranked grind."],
+          ["iPhone 12", "Super Retina OLED", "44%", "Gliding Cursor: 118", [164, 158, 152, 145, 115, 135], "44% fire button prevents aim overshoot on OLED screens."],
+          ["iPhone 12 Mini", "Compact OLED", "45%", "Gliding Cursor: 117", [162, 156, 150, 143, 114, 134], "Short upward flicks work best on the Mini screen."],
+          ["iPhone 12 Pro", "Pro OLED", "44%", "Gliding Cursor: 118", [165, 159, 153, 145, 115, 136], "Clean headshot lock with M1887 and Woodpecker."],
+          ["iPhone 12 Pro Max", "6.7-inch Pro OLED", "44%", "Gliding Cursor: 118", [166, 160, 154, 146, 116, 137], "Large display allows super smooth drag control."],
+          ["iPhone 13", "A15 60Hz OLED", "44%", "Gliding Cursor: 118", [166, 160, 154, 146, 116, 138], "Keep Graphics on Ultra + High FPS for consistent drag speed."],
+          ["iPhone 13 Mini", "Compact A15", "45%", "Gliding Cursor: 118", [165, 159, 153, 145, 115, 137], "Fast A15 responsiveness with zero frame drop."],
+          ["iPhone 13 Pro", "120Hz ProMotion", "42%", "Gliding Cursor: 120", [175, 170, 164, 155, 120, 145], "120Hz ProMotion gives ultra-fast touch; use light upward flicks."],
+          ["iPhone 13 Pro Max", "6.7-inch 120Hz", "42%", "Gliding Cursor: 120", [176, 170, 164, 155, 120, 145], "ProMotion 120FPS locks onto heads effortlessly."],
+          ["iPhone 14", "OLED 60Hz", "44%", "Gliding Cursor: 118", [166, 160, 154, 146, 116, 138], "Consistent touch latency across long gaming sessions."],
+          ["iPhone 14 Plus", "6.7-inch OLED", "44%", "Gliding Cursor: 118", [167, 161, 155, 147, 117, 139], "Extra vertical drag room on 6.7-inch display."],
+          ["iPhone 14 Pro", "120Hz ProMotion", "42%", "Gliding Cursor: 120", [176, 171, 165, 156, 120, 146], "42% button size prevents over-dragging at 120Hz."],
+          ["iPhone 14 Pro Max", "6.7-inch 120Hz", "42%", "Gliding Cursor: 120", [177, 171, 165, 156, 120, 146], "Flagship 120Hz ProMotion response for tournament play."],
+          ["iPhone 15", "Dynamic Island OLED", "44%", "Gliding Cursor: 118", [168, 162, 156, 148, 118, 140], "Smooth A16 Bionic performance with steady FPS."],
+          ["iPhone 15 Plus", "6.7-inch OLED", "44%", "Gliding Cursor: 118", [168, 162, 156, 148, 118, 140], "Great battery & thermal control for long ranked push."],
+          ["iPhone 15 Pro", "A17 Pro • 120Hz", "42%", "Gliding Cursor: 120", [178, 172, 166, 158, 122, 148], "Enable iOS Game Mode for minimum touch latency."],
+          ["iPhone 15 Pro Max", "6.7-inch A17 Pro 120Hz", "42%", "Gliding Cursor: 120", [178, 172, 166, 158, 122, 148], "Ultra-fast touch response; keep AWM scope at 122."],
+          ["iPhone 16", "A18 OLED", "43%", "Gliding Cursor: 119", [170, 164, 158, 150, 119, 142], "A18 chip delivers instant touch registration."],
+          ["iPhone 16 Plus", "6.7-inch A18", "43%", "Gliding Cursor: 119", [170, 164, 158, 150, 119, 142], "Spacious display for clean J-Drag and straight drag."],
+          ["iPhone 16 Pro", "120Hz ProMotion", "42%", "Gliding Cursor: 120", [179, 173, 167, 158, 122, 148], "Latest 120Hz ProMotion tuning for instant one-taps."],
+          ["iPhone 16 Pro Max", "6.9-inch 120Hz Flagship", "42%", "Gliding Cursor: 120", [179, 173, 167, 158, 122, 148], "Massive 6.9-inch 120Hz display with peak touch accuracy."]
+        ]
+      },
+      {
+        brand: "Xiaomi",
+        color: "#fb923c",
+        items: [
+          ["Xiaomi 11T", "120Hz AMOLED", "45%", "475 – 515", [177, 171, 165, 155, 120, 144], "Enable Performance Mode inside Game Turbo."],
+          ["Xiaomi 11T Pro", "Snapdragon 888 • 120Hz", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "480Hz touch sampling rate responds best to short drags."],
+          ["Xiaomi 12", "Compact 120Hz", "45%", "475 – 515", [177, 171, 165, 155, 120, 144], "Increase Touch Response in Game Turbo Additional Settings."],
+          ["Xiaomi 12 Pro", "LTPO 120Hz AMOLED", "44%", "480 – 520", [179, 173, 167, 157, 121, 146], "44% fire button prevents aim overshoot."],
+          ["Xiaomi 13", "120Hz Flagship", "44%", "485 – 525", [180, 174, 168, 158, 122, 147], "Smooth frame pacing with Snapdragon 8 Gen 2."],
+          ["Xiaomi 13 Pro", "120Hz Curved AMOLED", "44%", "485 – 525", [180, 174, 168, 158, 122, 147], "Place fire button slightly inward from the curved edge."],
+          ["Xiaomi 13T Pro", "144Hz AMOLED", "43%", "485 – 525", [181, 175, 169, 159, 122, 147], "144Hz panel gives super crisp Red Dot tracking."],
+          ["Xiaomi 14", "Snapdragon 8 Gen 3", "43%", "490 – 530", [182, 176, 170, 160, 123, 148], "Ultra-high touch sampling rate makes 43% button deadly accurate."],
+          ["Xiaomi 14 Ultra", "Flagship 120Hz", "43%", "490 – 530", [182, 176, 170, 160, 123, 148], "Enable Game Turbo Performance Mode for zero latency."]
+        ]
+      },
+      {
+        brand: "Redmi",
+        color: "#ef4444",
+        items: [
+          ["Redmi 9A", "Redmi Entry", "53%", "435 – 475", [196, 190, 182, 172, 130, 155], "Keep graphics on Smooth and clear RAM before playing."],
+          ["Redmi 9C", "Redmi Entry", "53%", "435 – 475", [196, 190, 182, 172, 130, 155], "Use light straight upward drags for one-taps."],
+          ["Redmi 10C", "Snapdragon Budget", "51%", "445 – 485", [191, 185, 177, 167, 127, 151], "Enable Game Turbo to stabilize touch response."],
+          ["Redmi 12C", "Redmi Budget", "51%", "445 – 485", [192, 186, 178, 168, 127, 152], "51% fire button avoids missed taps on 60Hz screen."],
+          ["Redmi 13C", "90Hz Display", "50%", "450 – 490", [189, 183, 175, 165, 125, 150], "Turn on 90Hz refresh rate in Display settings."],
+          ["Redmi Note 10", "Super AMOLED", "48%", "465 – 505", [181, 175, 168, 158, 121, 145], "AMOLED screen gives sharp visual tracking."],
+          ["Redmi Note 10 Pro", "120Hz AMOLED", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "Set refresh rate to 120Hz and boost touch in Game Turbo."],
+          ["Redmi Note 11", "90Hz AMOLED", "47%", "470 – 510", [179, 173, 166, 156, 120, 144], "Balanced sensitivity for close-range SMG and shotgun."],
+          ["Redmi Note 11 Pro", "120Hz AMOLED", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "46% fire button pairs well with medium drag speed."],
+          ["Redmi Note 12", "120Hz AMOLED", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "Enable Game Turbo Performance Mode."],
+          ["Redmi Note 12 Pro", "120Hz OLED", "45%", "480 – 520", [177, 171, 165, 155, 120, 144], "240Hz touch sampling delivers clean headshot lock."],
+          ["Redmi Note 13", "120Hz AMOLED", "45%", "480 – 520", [177, 171, 165, 155, 120, 144], "120Hz AMOLED panel responds cleanly to short upward flicks."],
+          ["Redmi Note 13 Pro", "1.5K 120Hz AMOLED", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "Increase Touch Sensitivity in Game Turbo settings."],
+          ["Redmi Note 13 Pro+", "Curved 120Hz AMOLED", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "Fast Dimensity chip keeps FPS locked during heavy fights."]
+        ]
+      },
+      {
+        brand: "POCO",
+        color: "#facc15",
+        items: [
+          ["POCO C51", "POCO Entry", "52%", "440 – 480", [195, 189, 181, 171, 129, 154], "Set graphics to Smooth for maximum FPS."],
+          ["POCO C55", "POCO Budget", "51%", "445 – 485", [191, 185, 177, 167, 127, 151], "Use steady straight upward drags."],
+          ["POCO C65", "90Hz Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 150], "Enable 90Hz refresh rate in Display settings."],
+          ["POCO M4 Pro", "90Hz AMOLED", "47%", "470 – 510", [179, 173, 166, 156, 120, 144], "Turn on Game Turbo touch response boost."],
+          ["POCO M5", "90Hz Gaming Budget", "48%", "465 – 505", [182, 176, 169, 159, 122, 146], "240Hz touch sampling helps quick one-taps."],
+          ["POCO M6 Pro", "120Hz AMOLED", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "Keep 120Hz refresh rate active."],
+          ["POCO X3 Pro", "120Hz Gaming Legend", "45%", "480 – 520", [179, 173, 167, 157, 121, 146], "240Hz touch sampling makes 45% button super responsive."],
+          ["POCO X4 Pro", "120Hz AMOLED", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "360Hz touch sampling rate gives crisp drag accuracy."],
+          ["POCO X5 Pro", "120Hz Snapdragon", "45%", "480 – 520", [179, 173, 167, 157, 121, 146], "Activate Game Turbo Performance Mode."],
+          ["POCO X6", "120Hz AMOLED", "44%", "485 – 525", [180, 174, 168, 158, 122, 147], "Smooth frame rate with 44% fire button."],
+          ["POCO X6 Pro", "Dimensity 8300 • 120Hz", "44%", "485 – 525", [181, 175, 169, 159, 122, 147], "High-speed touch response; avoid over-flicking."],
+          ["POCO F3", "120Hz AMOLED", "44%", "485 – 525", [180, 174, 168, 158, 122, 147], "360Hz touch sampling locks onto heads effortlessly."],
+          ["POCO F4", "120Hz Snapdragon", "44%", "485 – 525", [180, 174, 168, 158, 122, 147], "Keep Game Turbo Touch Sensitivity on High."],
+          ["POCO F5", "120Hz Flagship Killer", "43%", "490 – 530", [181, 175, 169, 159, 122, 148], "43% fire button gives pinpoint accuracy."],
+          ["POCO F6", "Snapdragon 8s Gen 3", "43%", "490 – 530", [182, 176, 170, 160, 123, 148], "480Hz touch sampling—use short, snappy drags."],
+          ["POCO F6 Pro", "WQHD+ 120Hz", "43%", "490 – 530", [182, 176, 170, 160, 123, 148], "Peak flagship touch latency for pro gameplay."]
+        ]
+      },
+      {
+        brand: "Infinix",
+        color: "#22c55e",
+        items: [
+          ["Infinix Smart 7", "Infinix Entry", "53%", "435 – 475", [196, 190, 182, 172, 130, 155], "Set graphics to Smooth + High FPS for best responsiveness."],
+          ["Infinix Smart 8", "90Hz Entry", "52%", "440 – 480", [194, 188, 180, 170, 128, 153], "Enable 90Hz display mode before launching Free Fire."],
+          ["Infinix Smart 8 HD", "90Hz Entry", "52%", "440 – 480", [194, 188, 180, 170, 128, 153], "Clear background apps for smooth touch tracking."],
+          ["Infinix Hot 12", "90Hz Gaming Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 150], "Activate XArena Game Space for cleaner frame pacing."],
+          ["Infinix Hot 20", "90Hz Display", "49%", "455 – 495", [186, 180, 173, 163, 124, 148], "Use medium-fast upward drags for Desert Eagle."],
+          ["Infinix Hot 30", "90Hz FHD+", "49%", "460 – 500", [185, 179, 172, 162, 123, 147], "Turn on Performance Mode in XArena."],
+          ["Infinix Hot 30i", "90Hz Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 150], "50% fire button gives reliable tap registration."],
+          ["Infinix Hot 40", "90Hz Display", "48%", "465 – 505", [183, 177, 170, 160, 122, 146], "Balanced sensitivity for close-range SMG & shotgun."],
+          ["Infinix Hot 40i", "90Hz Budget", "49%", "455 – 495", [186, 180, 173, 163, 124, 148], "Keep graphics on Smooth for zero lag."],
+          ["Infinix Hot 40 Pro", "120Hz Gaming", "47%", "470 – 510", [181, 175, 168, 158, 121, 145], "120Hz display + Helio G99 works great with 47% button."],
+          ["Infinix Note 12", "AMOLED Display", "47%", "470 – 510", [179, 173, 166, 156, 120, 144], "AMOLED screen gives sharp Red Dot tracking."],
+          ["Infinix Note 30", "120Hz Display", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "Set Touch Response to Ultra-Fast inside XArena."],
+          ["Infinix Note 30 Pro", "120Hz AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "360Hz touch sampling rate locks onto heads smoothly."],
+          ["Infinix Note 40", "120Hz AMOLED", "45%", "480 – 520", [176, 170, 164, 154, 119, 143], "Flat AMOLED display makes vertical drags accurate."],
+          ["Infinix Note 40 Pro", "Curved 120Hz AMOLED", "45%", "480 – 520", [176, 170, 164, 154, 119, 143], "Place fire button slightly inward from curved edge."],
+          ["Infinix Note 40 Pro+", "120Hz AMOLED", "45%", "480 – 520", [176, 170, 164, 154, 119, 143], "Enable XArena Esports Mode before playing."],
+          ["Infinix Zero 30", "144Hz Curved AMOLED", "44%", "485 – 525", [178, 172, 166, 156, 120, 145], "144Hz refresh rate responds best to light drags."],
+          ["Infinix GT 10 Pro", "120Hz Cyber Gaming", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "360Hz touch sampling rate for tournament-level flicks."],
+          ["Infinix GT 20 Pro", "144Hz Esports Gaming", "44%", "485 – 525", [180, 174, 168, 158, 122, 147], "Dedicated gaming display chip keeps FPS & touch ultra-fast."]
+        ]
+      },
+      {
+        brand: "Tecno",
+        color: "#06b6d4",
+        items: [
+          ["Tecno Spark Go 2023", "Tecno Entry", "53%", "430 – 470", [196, 190, 182, 172, 130, 155], "Keep graphics on Smooth and use light upward drags."],
+          ["Tecno Spark Go 2024", "90Hz Entry", "52%", "440 – 480", [194, 188, 180, 170, 128, 153], "Enable 90Hz refresh rate in Display settings."],
+          ["Tecno Spark 10", "90Hz Display", "50%", "450 – 490", [187, 181, 173, 163, 124, 148], "Turn on Game Mode and clear RAM before playing."],
+          ["Tecno Spark 10C", "90Hz Budget", "50%", "450 – 490", [188, 182, 174, 164, 124, 148], "50% fire button ensures consistent tap detection."],
+          ["Tecno Spark 10 Pro", "90Hz FHD+", "49%", "455 – 495", [185, 179, 171, 161, 123, 147], "Use straight upward drags for M1887 one-taps."],
+          ["Tecno Spark 20", "90Hz Display", "49%", "460 – 500", [184, 178, 170, 160, 122, 146], "Enable Panther Game Engine Performance Mode."],
+          ["Tecno Spark 20C", "90Hz Budget", "50%", "450 – 490", [187, 181, 173, 163, 124, 148], "Keep graphics Smooth for stable frame pacing."],
+          ["Tecno Spark 20 Pro", "120Hz FHD+", "47%", "470 – 510", [181, 175, 168, 158, 121, 145], "120Hz panel responds cleanly to 47% fire button."],
+          ["Tecno Spark 20 Pro+", "120Hz Curved AMOLED", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "Curved AMOLED screen feels smooth; use short flicks."],
+          ["Tecno Camon 20", "AMOLED Display", "47%", "470 – 510", [178, 172, 165, 155, 120, 144], "AMOLED display gives accurate Red Dot tracking."],
+          ["Tecno Camon 20 Pro", "120Hz AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "Set Touch Optimization to High inside Game Space."],
+          ["Tecno Camon 30", "120Hz AMOLED", "45%", "480 – 520", [176, 170, 164, 154, 119, 143], "Balanced sensitivity for 2x and 4x scope control."],
+          ["Tecno Camon 30 Pro", "144Hz AMOLED", "45%", "480 – 520", [177, 171, 165, 155, 120, 144], "144Hz refresh rate gives instant touch response."],
+          ["Tecno Pova 5", "120Hz Gaming", "46%", "475 – 515", [179, 173, 166, 156, 120, 145], "Turn on Panther Engine Gaming Mode."],
+          ["Tecno Pova 5 Pro", "120Hz Gaming", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "Great thermal stability for long ranked sessions."],
+          ["Tecno Pova 6", "120Hz AMOLED Gaming", "45%", "485 – 525", [178, 172, 166, 156, 120, 145], "AMOLED + 120Hz delivers crisp one-tap drags."],
+          ["Tecno Pova 6 Neo", "120Hz Gaming", "46%", "475 – 515", [180, 174, 167, 157, 121, 145], "Enable High Touch Sampling in Game Space."],
+          ["Tecno Pova 6 Pro", "120Hz Esports Gaming", "45%", "485 – 525", [179, 173, 167, 157, 121, 146], "Peak gaming mode keeps FPS locked during fights."]
+        ]
+      },
+      {
+        brand: "Vivo",
+        color: "#3b82f6",
+        items: [
+          ["Vivo Y02", "Vivo Y Entry", "53%", "435 – 475", [195, 189, 181, 171, 129, 154], "Enable Ultra Game Mode and keep graphics Smooth."],
+          ["Vivo Y03", "90Hz Entry", "52%", "440 – 480", [193, 187, 179, 169, 127, 152], "Turn on 90Hz refresh rate for smoother drag motion."],
+          ["Vivo Y16", "Vivo Y Budget", "51%", "445 – 485", [190, 184, 176, 166, 126, 150], "Use light straight upward drags."],
+          ["Vivo Y17s", "Vivo Y Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 149], "Close background apps before playing."],
+          ["Vivo Y18", "90Hz Display", "50%", "450 – 490", [187, 181, 174, 164, 124, 148], "Activate Esports Mode inside Ultra Game Mode."],
+          ["Vivo Y22", "Vivo Y Budget", "50%", "450 – 490", [187, 181, 174, 164, 124, 148], "50% fire button gives reliable tap detection."],
+          ["Vivo Y27", "Vivo Y Mid-Budget", "49%", "455 – 495", [185, 179, 172, 162, 123, 147], "Balanced sensitivity for close and mid-range fights."],
+          ["Vivo Y28", "90Hz Display", "49%", "455 – 495", [184, 178, 171, 161, 123, 147], "Keep graphics Smooth + High FPS."],
+          ["Vivo Y35", "90Hz FHD+", "47%", "470 – 510", [180, 174, 167, 157, 121, 145], "Smooth 90Hz touch response for Desert Eagle."],
+          ["Vivo Y36", "90Hz Snapdragon", "47%", "470 – 510", [179, 173, 166, 156, 120, 144], "Turn on Ultra Game Mode Boost."],
+          ["Vivo Y100", "120Hz AMOLED", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "120Hz AMOLED panel responds cleanly to short flicks."],
+          ["Vivo V25", "90Hz AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "Sharp AMOLED display improves head tracking."],
+          ["Vivo V27", "120Hz Curved AMOLED", "45%", "480 – 520", [177, 171, 165, 155, 120, 144], "300Hz touch sampling rate locks onto heads fast."],
+          ["Vivo V29", "120Hz Curved AMOLED", "44%", "480 – 520", [178, 172, 166, 156, 120, 145], "Keep General around 178 to avoid over-flicking."],
+          ["Vivo V30", "120Hz AMOLED", "44%", "480 – 520", [178, 172, 166, 156, 120, 145], "44% fire button pairs perfectly with Snapdragon 7 Gen 3."],
+          ["Vivo V30 Pro", "120Hz Flagship Mid", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "Enable Ultra Game Mode Esports setting."],
+          ["Vivo V40", "120Hz AMOLED", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "Ultra-smooth screen friction for clean J-Drags."],
+          ["Vivo X90", "120Hz Flagship", "43%", "490 – 530", [180, 174, 168, 158, 122, 147], "Enable Monster / Boost Mode for peak touch sampling."],
+          ["Vivo X100", "120Hz LTPO Flagship", "43%", "490 – 530", [181, 175, 169, 159, 122, 147], "Top-tier flagship touch latency."],
+          ["Vivo X100 Pro", "120Hz Pro Flagship", "43%", "490 – 530", [181, 175, 169, 159, 122, 147], "43% fire button gives tournament-grade one-taps."]
+        ]
+      },
+      {
+        brand: "OPPO",
+        color: "#10b981",
+        items: [
+          ["Oppo A16", "Oppo A Entry", "52%", "440 – 480", [194, 188, 180, 170, 128, 152], "Use Oppo Game Space Pro Gamer Mode."],
+          ["Oppo A17", "Oppo A Entry", "52%", "440 – 480", [194, 188, 180, 170, 128, 152], "Keep graphics Smooth for zero frame stutter."],
+          ["Oppo A18", "90Hz Entry", "51%", "445 – 485", [191, 185, 177, 167, 127, 151], "Enable 90Hz refresh rate in Display & Brightness."],
+          ["Oppo A38", "90Hz Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 149], "50% fire button eliminates missed taps."],
+          ["Oppo A54", "Oppo A Budget", "50%", "450 – 490", [187, 181, 174, 164, 124, 148], "Use straight upward drags for consistent headshots."],
+          ["Oppo A57", "Oppo A Budget", "50%", "450 – 490", [187, 181, 174, 164, 124, 148], "Activate Pro Gamer Mode in Game Assistant."],
+          ["Oppo A58", "FHD+ Display", "49%", "455 – 495", [185, 179, 172, 162, 123, 147], "Balanced sensitivity for SMG and shotgun."],
+          ["Oppo A60", "90Hz Display", "49%", "460 – 500", [184, 178, 171, 161, 123, 147], "Set Touch Response to High in HyperBoost."],
+          ["Oppo A76", "90Hz Snapdragon", "48%", "465 – 505", [181, 175, 168, 158, 121, 145], "Smooth 90Hz display locks onto heads cleanly."],
+          ["Oppo A77", "Oppo A Mid", "48%", "465 – 505", [181, 175, 168, 158, 121, 145], "Clear background apps before ranked matches."],
+          ["Oppo A78", "90Hz AMOLED", "47%", "470 – 510", [178, 172, 165, 155, 120, 144], "AMOLED touch response is sharp and consistent."],
+          ["Oppo A79", "90Hz FHD+", "47%", "470 – 510", [178, 172, 165, 155, 120, 144], "Turn on HyperBoost Game Assistant."],
+          ["Oppo F19", "AMOLED Display", "47%", "470 – 510", [178, 172, 165, 155, 120, 144], "47% fire button works cleanly on AMOLED panel."],
+          ["Oppo F21 Pro", "90Hz AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "Snapdragon chip keeps frame rate steady."],
+          ["Oppo F25 Pro", "120Hz AMOLED", "45%", "480 – 520", [177, 171, 165, 155, 120, 144], "120Hz AMOLED screen responds best to short flicks."],
+          ["Oppo Reno 8", "90Hz AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "High touch sampling rate in Pro Gamer Mode."],
+          ["Oppo Reno 10", "120Hz Curved AMOLED", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "Place fire button slightly inward from curved edge."],
+          ["Oppo Reno 11", "120Hz AMOLED", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "120Hz display delivers ultra-crisp one-tap drag accuracy."],
+          ["Oppo Reno 12", "120Hz Quad-Curved", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "Enable Pro Gamer Mode + High Touch Sampling."],
+          ["Oppo Find X7 Ultra", "Flagship 120Hz", "43%", "490 – 530", [181, 175, 169, 159, 122, 147], "Peak flagship touch latency for competitive play."]
+        ]
+      },
+      {
+        brand: "Realme",
+        color: "#eab308",
+        items: [
+          ["Realme C33", "Realme Entry", "52%", "440 – 480", [194, 188, 180, 170, 128, 152], "Keep graphics Smooth for fastest touch response."],
+          ["Realme C35", "FHD+ Budget", "51%", "445 – 485", [191, 185, 177, 167, 127, 151], "Use Realme Game Space Pro Gamer Mode."],
+          ["Realme C51", "90Hz Budget", "50%", "450 – 490", [188, 182, 175, 165, 125, 149], "Enable 90Hz refresh rate in Display settings."],
+          ["Realme C53", "90Hz Display", "50%", "450 – 490", [188, 182, 175, 165, 125, 149], "50% fire button eliminates missed taps."],
+          ["Realme C55", "90Hz FHD+", "49%", "455 – 495", [185, 179, 172, 162, 123, 147], "Set Touch Optimization to High in Game Toolkit."],
+          ["Realme C67", "90Hz Snapdragon", "48%", "465 – 505", [182, 176, 169, 159, 122, 146], "Smooth Snapdragon touch registration."],
+          ["Realme Narzo 50", "120Hz Display", "46%", "475 – 515", [178, 172, 165, 155, 120, 144], "120Hz screen works great with medium-fast drags."],
+          ["Realme Narzo 60", "90Hz AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "AMOLED screen improves Red Dot head tracking."],
+          ["Realme Narzo 70 Pro", "120Hz AMOLED", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "Turn on Pro Gamer Mode in Realme Game Space."],
+          ["Realme 10", "90Hz Super AMOLED", "46%", "475 – 515", [177, 171, 164, 154, 119, 143], "Crisp AMOLED touch response with 46% button."],
+          ["Realme 11 Pro", "120Hz Curved AMOLED", "45%", "480 – 520", [178, 172, 166, 156, 120, 145], "360Hz touch sampling rate locks onto heads fast."],
+          ["Realme 12 Pro", "120Hz Curved AMOLED", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "Use short, snappy upward drags on 120Hz panel."],
+          ["Realme 12 Pro+", "120Hz Snapdragon", "44%", "485 – 525", [179, 173, 167, 157, 121, 146], "44% fire button prevents over-flicking."],
+          ["Realme GT 6", "120Hz Flagship Gaming", "43%", "490 – 530", [182, 176, 170, 160, 123, 148], "Enable GT Mode for maximum touch sampling & FPS."]
+        ]
+      }
+    ];
+
+    const brandCatalog = rawCatalog.map(b => ({
+      brand: b.brand,
+      color: b.color,
+      models: b.items.map(item => ({
+        name: item[0],
+        tag: item[1],
+        fireBtn: item[2],
+        dpi: item[3],
+        sens: item[4],
+        tip: item[5]
+      }))
+    }));
+
+    const totalModelsCount = brandCatalog.reduce((sum, b) => sum + b.models.length, 0);
+    document.getElementById("totalModelsBadge").textContent = `${totalModelsCount} INDIVIDUAL MODELS`;
+
+    const sensLabels = ["General", "Red Dot", "2x Scope", "4x Scope", "AWM Scope", "Free Look"];
+    const appContent = document.getElementById("appContent");
+    const sectionTitle = document.getElementById("sectionTitle");
+    const sectionAction = document.getElementById("sectionAction");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    let activeBrand = null;
+    let activeModel = null;
+
+    function openBrand(brandName) {
+      activeBrand = brandCatalog.find(b => b.brand === brandName) || null;
+      activeModel = null;
+      searchInput.value = "";
+      clearSearchBtn.style.display = "none";
+      render();
+    }
+
+    function openModel(brandName, modelName) {
+      const b = brandCatalog.find(x => x.brand === brandName);
+      if (!b) return;
+      activeBrand = b;
+      activeModel = b.models.find(m => m.name === modelName) || null;
+      render();
+    }
+
+    function goBack() {
+      if (activeModel) {
+        activeModel = null;
+      } else if (activeBrand) {
+        activeBrand = null;
+      }
+      render();
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "✓ COPIED TO CLIPBOARD";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
+    }
+
+    searchInput.addEventListener("input", () => {
+      clearSearchBtn.style.display = searchInput.value ? "block" : "none";
+      activeModel = null;
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      clearSearchBtn.style.display = "none";
+      activeModel = null;
+      render();
+    });
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+
+      // View 3: Specific Model Sensitivity + DPI + Fire Button
+      if (activeBrand && activeModel) {
+        const m = activeModel;
+        const copyPayload = `PESHO PANEL • ${m.name} Free Fire Pro Settings:
+General: ${m.sens[0]} | Red Dot: ${m.sens[1]} | 2x Scope: ${m.sens[2]} | 4x Scope: ${m.sens[3]} | AWM Scope: ${m.sens[4]} | Free Look: ${m.sens[5]}
+Fire Button: ${m.fireBtn} | DPI / Touch: ${m.dpi}`;
+
+        sectionTitle.innerHTML = `🎯 ${activeBrand.brand} • PESHO PANEL Config`;
+        sectionAction.innerHTML = `<button class="back-pill" onclick="goBack()">← Back to Models</button>`;
+
+        appContent.innerHTML = `
+          <div class="detail-panel">
+            <div class="detail-top">
+              <div>
+                <div style="font-size:0.78rem; color:var(--gold); font-weight:700;">${activeBrand.brand}</div>
+                <h3>${m.name}</h3>
+              </div>
+              <span class="detail-tag">${m.tag}</span>
+            </div>
+
+            <div class="pro-boxes">
+              <div class="pro-box">
+                <span>Fire Button Size</span>
+                <strong>${m.fireBtn}</strong>
+              </div>
+              <div class="pro-box">
+                <span>Recommended DPI / Touch</span>
+                <strong>${m.dpi}</strong>
+              </div>
+            </div>
+
+            <div class="sens-grid">
+              ${m.sens.map((val, idx) => `
+                <div class="sens-row">
+                  <span>${sensLabels[idx]}</span>
+                  <strong>${val}</strong>
+                </div>
+              `).join("")}
+            </div>
+
+            <div class="tip-box">👑 <strong>PESHO PANEL Pro Tip:</strong> ${m.tip}</div>
+            <button class="copy-action" onclick='copyText(${JSON.stringify(copyPayload)}, this)'>📋 COPY ALL SETTINGS</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Search Mode across all individual models
+      if (q) {
+        const results = [];
+        brandCatalog.forEach(b => {
+          b.models.forEach(m => {
+            if (m.name.toLowerCase().includes(q) || b.brand.toLowerCase().includes(q) || m.tag.toLowerCase().includes(q)) {
+              results.push({ brand: b.brand, model: m });
+            }
+          });
+        });
+
+        sectionTitle.innerHTML = `🔍 Search Results (${results.length})`;
+        sectionAction.innerHTML = `<span class="section-head-right">Tap model to view config</span>`;
+
+        if (!results.length) {
+          appContent.innerHTML = `<div style="text-align:center; color:var(--muted); padding:26px 10px;">No model matched "<strong>${searchInput.value}</strong>". Try searching another phone model.</div>`;
+          return;
+        }
+
+        appContent.innerHTML = `
+          <div class="models-list">
+            ${results.map(item => `
+              <div class="model-tile" onclick="openModel('${item.brand}', '${item.model.name.replace(/'/g, "\'")}')">
+                <div>
+                  <div class="model-title">${item.model.name}</div>
+                  <div class="model-sub">${item.brand} • ${item.model.tag}</div>
+                </div>
+                <span class="brand-arrow">›</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // View 2: Individual Models inside Selected Brand
+      if (activeBrand) {
+        sectionTitle.innerHTML = `<span style="color:${activeBrand.color};">●</span> ${activeBrand.brand} (${activeBrand.models.length} Models)`;
+        sectionAction.innerHTML = `<button class="back-pill" onclick="goBack()">← All Brands</button>`;
+
+        appContent.innerHTML = `
+          <div class="models-list">
+            ${activeBrand.models.map(m => `
+              <div class="model-tile" onclick="openModel('${activeBrand.brand}', '${m.name.replace(/'/g, "\'")}')">
+                <div>
+                  <div class="model-title">${m.name}</div>
+                  <div class="model-sub">${m.tag}</div>
+                </div>
+                <span class="brand-arrow">›</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // View 1: All Mobile Brands
+      sectionTitle.innerHTML = `📱 All Device Sensitivities`;
+      sectionAction.innerHTML = `<span class="section-head-right">Select brand to view models</span>`;
+
+      appContent.innerHTML = `
+        <div class="brand-grid">
+          ${brandCatalog.map(b => `
+            <div class="brand-tile" onclick="openBrand('${b.brand}')">
+              <div class="brand-left">
+                <span class="brand-dot" style="background:${b.color}; box-shadow: 0 0 8px ${b.color};"></span>
+                <span class="brand-name">${b.brand} <span class="brand-count">(${b.models.length})</span></span>
+              </div>
+              <span class="brand-arrow">›</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    // VIP Luxury Animated Particles Background
+    const canvas = document.getElementById("particlesCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 16000));
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.2 + 0.7,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          gold: Math.random() > 0.35
+        });
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.x < 0) p.x = canvas.width;
+        if (p.x > canvas.width) p.x = 0;
+        if (p.y < 0) p.y = canvas.height;
+        if (p.y > canvas.height) p.y = 0;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.gold ? "rgba(245, 158, 11, 0.8)" : "rgba(56, 189, 248, 0.68)";
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dx = p.x - p2.x;
+          const dy = p.y - p2.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 115) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(245, 158, 11, ${0.16 * (1 - dist / 115)})`;
+            ctx.lineWidth = 0.7;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    initWhatsApp();
+    render();
+    resizeCanvas();
+    initParticles();
+    animateParticles();
+  </script>
+</body>
+</html>
